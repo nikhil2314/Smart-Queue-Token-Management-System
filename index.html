@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Queue System</title>
+</head>
+<body>
+
+<h1>Smart Queue System</h1>
+
+<h2>Create Token</h2>
+<input id="name" placeholder="Name">
+<input id="phone" placeholder="Phone">
+<select id="priority">
+    <option value="NORMAL">Normal</option>
+    <option value="VIP">VIP</option>
+    <option value="EMERGENCY">Emergency</option>
+</select>
+
+<button onclick="createToken()">Create Token</button>
+
+<h2>Queue Status</h2>
+<button onclick="getQueue()">Get Queue</button>
+
+<pre id="output"></pre>
+
+<script>
+
+function createToken() {
+    fetch('http://localhost:8080/api/tokens', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            fullName: document.getElementById('name').value,
+            phoneNumber: document.getElementById('phone').value,
+            queueCode: "HOSP-GEN",
+            priority: document.getElementById('priority').value
+        })
+    })
+    .then(res => res.json())
+    .then(data => alert("Token Created: " + data.tokenId));
+}
+
+function getQueue() {
+    fetch('http://localhost:8080/api/queues/HOSP-GEN/status')
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('output').innerText = JSON.stringify(data, null, 2);
+    });
+}
+
+</script>
+
+</body>
+</html>
